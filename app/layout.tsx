@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Image from "next/image"; // <-- Pastikan ini sudah ditambahkan di atas
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,10 +21,28 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
+    data-theme="dark"
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+
+        {/* header */}
+        <header>
+         <Image src="/logo.png" alt="Logo Asean" width={150} height={150} />     
+        </header>
+
+        {/* content */}
+        <main>
+        {children}
+        </main>
+
+        {/* footer */}
+        <footer>
+          &copy; 2026 - Pelita Silaban - Sistem Informasi
+        </footer>
+
+        </body>
     </html>
   );
 }
